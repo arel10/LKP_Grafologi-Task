@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@theme {
+  /* BelajarPas — Vibrant Learning Reference Palette + Unslop Discipline */
+  --color-canvas: #F3F5FC;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F8FAFE;
+  --color-cream: #FEF5D8;
+  --color-cream-border: #F5E1A8;
+
+  /* Ink-tinted neutral text ramp (3 clear roles matching reference navy) */
+  --color-navy: #1B2E6B;
+  --color-brand-blue: #223D94;
+  --color-ink-secondary: #48567A;
+  --color-muted: #687596;
+
+  /* Hairlines */
+  --color-border: rgb(27 46 107 / 0.1);
+  --color-border-strong: rgb(27 46 107 / 0.18);
+
+  /* Brand Vibrant Learning accents */
+  --color-primary-blue: #2563EB;
+  --color-primary-blue-light: #EFF6FF;
+  --color-orange: #F78C1F;
+  --color-orange-strong: #E67512;
+  --color-orange-light: #FFF4E6;
+  --color-yellow: #FACC15;
+  --color-yellow-light: #FEFCE8;
+  --color-purple: #6D3BE8;
+  --color-purple-hover: #5A2BD0;
+  --color-purple-light: #E8E3FA;
+  --color-purple-option: #F4F0FF;
+
+  /* Semantic */
+  --color-success: #16A34A;
+  --color-success-light: #ECFDF3;
+  --color-error: #DC2626;
+  --color-error-light: #FEF2F2;
+
+  /* Category accents */
+  --color-visual: #2563EB;
+  --color-visual-text: #1D4ED8;
+  --color-visual-tint: #EFF6FF;
+  --color-visual-border: #BFDBFE;
+
+  --color-auditory: #6D3BE8;
+  --color-auditory-text: #5B21B6;
+  --color-auditory-tint: #F1ECFE;
+  --color-auditory-border: #DDD6FE;
+
+  --color-kinesthetic: #F78C1F;
+  --color-kinesthetic-text: #B45309;
+  --color-kinesthetic-tint: #FFF4E6;
+  --color-kinesthetic-border: #FED7AA;
+
+  /* Typography */
+  --font-display: "Poppins", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  /* Motion: single smooth curve */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-enter: enter 0.24s var(--ease-smooth) both;
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-canvas font-body text-base leading-[1.6] text-navy antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--color-purple-light);
+  color: var(--color-navy);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle study-notebook dot-grid texture */
+.bg-dot-subtle {
+  background-image: radial-gradient(rgb(27 46 107 / 0.065) 1.15px, transparent 1.15px);
+  background-size: 22px 22px;
+}
+
+/* Primary Pill Button — Solid Purple with tactile specular edge & layered neutral elevation */
+.btn-primary {
+  @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full bg-purple px-6 text-sm font-semibold text-white transition-[background-color,transform,box-shadow,opacity] duration-150 ease-smooth hover:-translate-y-0.5 hover:bg-purple-hover active:translate-y-0 active:scale-[0.985] disabled:cursor-not-allowed disabled:bg-[#CBD5E1] disabled:text-[#64748B] disabled:shadow-none disabled:hover:translate-y-0 disabled:active:scale-100 sm:min-h-[52px] sm:px-7 sm:text-base;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.24),
+    0 2px 4px rgb(27 46 107 / 0.14),
+    0 8px 18px rgb(27 46 107 / 0.1);
+}
+
+.btn-primary:hover:not(:disabled) {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    0 4px 10px rgb(27 46 107 / 0.16),
+    0 12px 24px rgb(27 46 107 / 0.12);
+}
+
+/* Secondary Pill Button — Crisp white pill with tactile hover elevation */
+.btn-secondary {
+  @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full border border-border-strong bg-surface px-6 text-sm font-semibold text-navy transition-[background-color,border-color,transform,box-shadow] duration-150 ease-smooth hover:-translate-y-0.5 hover:border-purple/50 hover:bg-purple-option active:translate-y-0 active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 sm:min-h-[52px] sm:px-7 sm:text-base;
+  box-shadow: 0 1px 2px rgb(27 46 107 / 0.05);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  box-shadow: 0 6px 16px rgb(27 46 107 / 0.08);
+}
+
+/* Compact Header Pill CTA */
+.btn-header {
+  @apply inline-flex min-h-10 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-purple px-4 text-sm font-semibold text-white transition-[background-color,transform,box-shadow] duration-150 ease-smooth hover:-translate-y-0.5 hover:bg-purple-hover active:translate-y-0 active:scale-[0.985] sm:min-h-11 sm:px-5;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    0 2px 6px rgb(27 46 107 / 0.14);
+}
+
+/* Main Stage Card Surface — refined layered neutral depth */
+.card-surface {
+  @apply rounded-3xl border border-border bg-surface;
+  box-shadow:
+    0 1px 2px rgb(27 46 107 / 0.04),
+    0 12px 32px rgb(27 46 107 / 0.06);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-purple);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
